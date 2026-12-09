@@ -13,18 +13,34 @@
 
 """How Python Create Decorator"""
 
-def decorator(fnc):
-    def wrapper():
-        print("I will run first")
-        fnc()
-        print("I will run last")
+# def decorator(fnc):
+#     def wrapper():
+#         print("I will run first")
+#         fnc()
+#         print("I will run last")
+
+#     return wrapper
+
+# @decorator
+# def hello():
+#     print("Hello")
+
+# hello()
+
+
+'''Passing Arguments to the Decorated Function'''
+
+def deco(fnc):
+    def wrapper(a, b):  # wrapper needs the same number of parameters as the original function.
+        print('First')
+        fnc(a, b)       # Pass the arguments to the original function.
+        print('Last')
 
     return wrapper
 
-@decorator
-def hello():
-    print("Hello")
+@deco
+def addition(a, b):
+    print(f"Sum of {a} and {b} is {a + b}.")
 
-hello()
-
+addition(12, 13)
 
